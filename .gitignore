@@ -1,0 +1,25 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local.json
+
+# Personal source data; keep local and out of public repositories
+PROFILES.json
+MEAL-LOG.json
+
+# Optional local development output
+coverage/
+dist/
+build/
+playwright-report/
+test-results/
+
+# Logs
+*.log

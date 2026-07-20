@@ -1,0 +1,377 @@
+{
+  "program_name": "Beginner Full Body Plan",
+  "trainee": {
+    "level": "beginner"
+  },
+  "schedule": {
+    "days_per_week": 3,
+    "rotation": ["A", "B", "A", "B", "A", "B"],
+    "example_week_1": {
+      "monday": "Workout A",
+      "wednesday": "Workout B",
+      "friday": "Workout A"
+    },
+    "example_week_2": {
+      "monday": "Workout B",
+      "wednesday": "Workout A",
+      "friday": "Workout B"
+    }
+  },
+  "global_rules": {
+    "session_duration_minutes": [45, 60],
+    "intensity": "finish most sets with clean form and avoid grinding",
+    "progression": "when all sets reach the top of the rep range with clean form, increase weight next time",
+    "main_lift_ramp_up": "before the first big lower-body lift and first upper-body press of the day, do 1 to 2 lighter ramp-up sets of 5 to 8 reps",
+    "stall_reset": "if an exercise stalls for 2 sessions in a row, reduce the load by 10 to 15 percent next time and build back up with clean reps",
+    "big_exercise_rest_seconds": [90, 120],
+    "small_exercise_rest_seconds": [45, 75],
+    "core_rest_seconds": [45, 60]
+  },
+  "workouts": {
+    "A": {
+      "name": "Workout A",
+      "warmup": [
+        {
+          "exercise": "Treadmill walk",
+          "sets": 1,
+          "duration_minutes": 5,
+          "intensity": "easy"
+        },
+        {
+          "exercise": "Bodyweight squat",
+          "sets": 2,
+          "reps": 10
+        },
+        {
+          "exercise": "Light cable row",
+          "sets": 2,
+          "reps": 12
+        },
+        {
+          "exercise": "Hip and shoulder mobility",
+          "sets": 1,
+          "duration_minutes": [2, 3]
+        }
+      ],
+      "main": [
+        {
+          "order": 1,
+          "exercise": "Hack Squat",
+          "sets": 3,
+          "reps": [8, 12],
+          "starting_weight_kg": 40,
+          "load_tracking": {
+            "entry_label": "Added plates total",
+            "entry_mode": "total",
+            "entry_summary_label": "plates",
+            "base_weight_kg": 30,
+            "base_label": "machine",
+            "base_short_label": "machine",
+            "total_label": "Total load"
+          },
+          "strength_level": {
+            "standards_url": "https://strengthlevel.com/strength-standards/hack-squat/kg",
+            "icon_url": "https://static.strengthlevel.com/images/exercises/hack-squat/icons/hack-squat-icon-128.png"
+          },
+          "rest_seconds": [90, 120],
+          "notes": "after the general warm-up, do 1 to 2 lighter ramp-up sets before the work sets; controlled reps, full comfortable range"
+        },
+        {
+          "order": 2,
+          "exercise": "Smith Machine Bench Press",
+          "sets": 3,
+          "reps": [8, 10],
+          "starting_weight_kg": 20,
+          "load_tracking": {
+            "entry_label": "Added plates total",
+            "entry_mode": "total",
+            "entry_summary_label": "plates",
+            "base_weight_kg": 5,
+            "base_label": "counterbalanced bar",
+            "base_short_label": "bar",
+            "total_label": "Total load"
+          },
+          "strength_level": {
+            "standards_url": "https://strengthlevel.com/strength-standards/smith-machine-bench-press/kg",
+            "icon_url": "https://static.strengthlevel.com/images/exercises/smith-machine-bench-press/icons/smith-machine-bench-press-icon-128.png"
+          },
+          "rest_seconds": [90, 120],
+          "notes": "after the general warm-up, do 1 to 2 lighter ramp-up sets before the work sets; flat bench, shoulders back, feet planted"
+        },
+        {
+          "order": 3,
+          "exercise": "Pull-ups",
+          "sets": 3,
+          "reps": [5, 8],
+          "starting_weight_kg": 0,
+          "strength_level": {
+            "standards_url": "https://strengthlevel.com/strength-standards/pull-ups/kg",
+            "icon_url": "https://static.strengthlevel.com/images/exercises/pull-ups/icons/pull-ups-icon-128.png"
+          },
+          "rest_seconds": [90, 120],
+          "notes": "use bodyweight until 3x8 is clean, then add weight gradually; if you cannot hit the range, use band assistance, controlled negatives, or lat pulldown"
+        },
+        {
+          "order": 4,
+          "exercise": "Lat Pulldown",
+          "sets": 2,
+          "reps": [10, 12],
+          "starting_weight_kg": 30,
+          "strength_level": {
+            "standards_url": "https://strengthlevel.com/strength-standards/lat-pulldown/kg",
+            "icon_url": "https://static.strengthlevel.com/images/exercises/lat-pulldown/icons/lat-pulldown-icon-128.png"
+          },
+          "rest_seconds": [75, 120],
+          "notes": "pull to upper chest, do not pull behind neck"
+        },
+        {
+          "order": 5,
+          "exercise": "Trap Bar Romanian Deadlift",
+          "disabled": true,
+          "sets": 3,
+          "reps": 10,
+          "starting_weight_kg": 30,
+          "equipment": "open trap bar",
+          "rest_seconds": [90, 120],
+          "notes": "use a conservative load at first and high handles if needed; hinge at hips, keep a slight knee bend, and keep the back neutral"
+        },
+        {
+          "order": 5,
+          "exercise": "Dumbbell Romanian Deadlift",
+          "sets": 3,
+          "reps": 10,
+          "starting_weight_kg": 10,
+          "equipment": "dumbbells",
+          "rest_seconds": [90, 120],
+          "notes": "hold the dumbbells close to your legs, hinge at the hips with a slight knee bend, and keep the back neutral"
+        },
+        {
+          "order": 6,
+          "exercise": "Cable Triceps Rope Pushdown",
+          "sets": 2,
+          "reps": [12, 15],
+          "starting_weight_kg": 15,
+          "strength_level": {
+            "standards_url": "https://strengthlevel.com/strength-standards/tricep-rope-pushdown/kg",
+            "icon_url": "https://static.strengthlevel.com/images/exercises/tricep-rope-pushdown/icons/tricep-rope-pushdown-icon-128.png"
+          },
+          "rest_seconds": [45, 75],
+          "notes": "elbows close to sides"
+        },
+        {
+          "order": 7,
+          "exercise": "Cable Bicep Curl",
+          "sets": 2,
+          "reps": [12, 15],
+          "starting_weight_kg": 10,
+          "strength_level": {
+            "standards_url": "https://strengthlevel.com/strength-standards/cable-bicep-curl/kg",
+            "icon_url": "https://static.strengthlevel.com/images/exercises/cable-bicep-curl/icons/cable-bicep-curl-icon-128.png"
+          },
+          "rest_seconds": [45, 75],
+          "equipment": "low cable with EZ/Z bar or straight bar",
+          "notes": "elbows close to ribs, no swinging"
+        },
+        {
+          "order": 8,
+          "exercise": "Cable Lateral Raise",
+          "disabled": true,
+          "sets": 2,
+          "reps": [12, 20],
+          "starting_weight_kg": 5,
+          "equipment": "single handle",
+          "rest_seconds": [45, 60],
+          "notes": "raise in a controlled arc, stop around shoulder height, and avoid shrugging"
+        },
+        {
+          "order": 9,
+          "exercise": "Plank",
+          "sets": 3,
+          "duration_seconds": [20, 45],
+          "starting_weight_kg": 0,
+          "strength_level": {
+            "standards_url": "https://strengthlevel.com/strength-standards/plank",
+            "icon_url": "https://static.strengthlevel.com/images/exercises/plank/icons/plank-icon-128.png"
+          },
+          "rest_seconds": [45, 60],
+          "notes": "keep ribs down and glutes tight"
+        }
+      ]
+    },
+    "B": {
+      "name": "Workout B",
+      "warmup": [
+        {
+          "exercise": "AssaultBike",
+          "sets": 1,
+          "duration_minutes": 5,
+          "intensity": "easy"
+        },
+        {
+          "exercise": "Step-ups",
+          "sets": 2,
+          "reps_per_leg": 10
+        },
+        {
+          "exercise": "Light cable pulldown or row",
+          "sets": 2,
+          "reps": 12
+        }
+      ],
+      "main": [
+        {
+          "order": 1,
+          "exercise": "Sled Leg Press",
+          "sets": 3,
+          "reps": [8, 12],
+          "starting_weight_kg": 90,
+          "load_tracking": {
+            "entry_label": "Total machine load",
+            "entry_mode": "total",
+            "entry_summary_label": "total",
+            "base_weight_kg": 30,
+            "base_label": "machine",
+            "base_short_label": "machine",
+            "total_label": "Total load",
+            "correction_note": "Previous recorded load was 60 kg; corrected to 90 kg by adding the 30 kg sled base."
+          },
+          "strength_level": {
+            "standards_url": "https://strengthlevel.com/strength-standards/sled-leg-press/kg",
+            "icon_url": "https://static.strengthlevel.com/images/exercises/sled-leg-press/icons/sled-leg-press-icon-128.png"
+          },
+          "rest_seconds": [90, 120],
+          "notes": "after the general warm-up, do 1 to 2 lighter ramp-up sets before the work sets; controlled reps, full comfortable range"
+        },
+        {
+          "order": 2,
+          "exercise": "Adjustable Incline Dumbbell Press",
+          "sets": 3,
+          "reps": [8, 12],
+          "starting_weight_kg": 10,
+          "strength_level": {
+            "standards_url": "https://strengthlevel.com/strength-standards/incline-dumbbell-bench-press/kg",
+            "icon_url": "https://static.strengthlevel.com/images/exercises/incline-dumbbell-bench-press/icons/incline-dumbbell-bench-press-icon-128.png"
+          },
+          "rest_seconds": [90, 120],
+          "notes": "after the general warm-up, do 1 to 2 lighter ramp-up sets before the work sets; use a low to moderate incline"
+        },
+        {
+          "order": 3,
+          "exercise": "Pull-ups",
+          "sets": 2,
+          "reps": [6, 8],
+          "starting_weight_kg": 0,
+          "strength_level": {
+            "standards_url": "https://strengthlevel.com/strength-standards/pull-ups/kg",
+            "icon_url": "https://static.strengthlevel.com/images/exercises/pull-ups/icons/pull-ups-icon-128.png"
+          },
+          "rest_seconds": [90, 120],
+          "notes": "bodyweight volume work, do not go to failure; if you cannot hit the range, use band assistance, controlled negatives, or lat pulldown"
+        },
+        {
+          "order": 4,
+          "exercise": "Low Row Machine or Cable Row",
+          "sets": 3,
+          "reps": [10, 12],
+          "starting_weight_kg": 30,
+          "strength_level": {
+            "standards_url": "https://strengthlevel.com/strength-standards/seated-cable-row/kg",
+            "icon_url": "https://static.strengthlevel.com/images/exercises/seated-cable-row/icons/seated-cable-row-icon-128.png"
+          },
+          "rest_seconds": [75, 120],
+          "equipment": "triangle handle or MAG-style grip",
+          "notes": "pause briefly at the squeeze"
+        },
+        {
+          "order": 5,
+          "exercise": "Leg Curl Machine",
+          "disabled": true,
+          "sets": 3,
+          "reps": [10, 15],
+          "starting_weight_kg": 20,
+          "strength_level": {
+            "standards_url": "https://strengthlevel.com/strength-standards/seated-leg-curl/kg",
+            "icon_url": "https://static.strengthlevel.com/images/exercises/seated-leg-curl/icons/seated-leg-curl-icon-128.png"
+          },
+          "rest_seconds": [60, 90],
+          "notes": "controlled eccentric"
+        },
+        {
+          "order": 6,
+          "exercise": "Leg Extension Machine",
+          "disabled": true,
+          "sets": 2,
+          "reps": [12, 15],
+          "starting_weight_kg": 20,
+          "strength_level": {
+            "standards_url": "https://strengthlevel.com/strength-standards/leg-extension/kg",
+            "icon_url": "https://static.strengthlevel.com/images/exercises/leg-extension/icons/leg-extension-icon-128.png"
+          },
+          "rest_seconds": [60, 90],
+          "notes": "do not lock out aggressively"
+        },
+        {
+          "order": 7,
+          "exercise": "Cable Face Pull",
+          "sets": 2,
+          "reps": [12, 15],
+          "starting_weight_kg": 10,
+          "strength_level": {
+            "standards_url": "https://strengthlevel.com/strength-standards/face-pull/kg",
+            "icon_url": "https://static.strengthlevel.com/images/exercises/face-pull/icons/face-pull-icon-128.png"
+          },
+          "rest_seconds": [45, 75],
+          "notes": "pull toward face, elbows high, control the return"
+        },
+        {
+          "order": 8,
+          "exercise": "GHD Back Extension",
+          "sets": 2,
+          "reps": [10, 12],
+          "starting_weight_kg": 0,
+          "strength_level": {
+            "standards_url": "https://strengthlevel.com/strength-standards/back-extension",
+            "icon_url": "https://static.strengthlevel.com/images/exercises/back-extension/icons/back-extension-icon-128.png"
+          },
+          "rest_seconds": [60, 90],
+          "notes": "comfortable range only, do not hyperextend lower back"
+        },
+        {
+          "order": 9,
+          "exercise": "Cable Crunch",
+          "sets": 2,
+          "reps": [10, 15],
+          "starting_weight_kg": 0,
+          "equipment": "high cable with rope",
+          "strength_level": {
+            "standards_url": "https://strengthlevel.com/strength-standards/cable-crunch/",
+            "icon_url": "https://static.strengthlevel.com/images/exercises/cable-crunch/icons/cable-crunch-icon-128.png"
+          },
+          "rest_seconds": [45, 60],
+          "notes": "brace first, curl the ribs toward the pelvis, and avoid pulling mostly with the arms"
+        }
+      ]
+    }
+  },
+  "cardio_optional": {
+    "frequency_per_week": [1, 2],
+    "options": [
+      {
+        "exercise": "Treadmill incline walk",
+        "duration_minutes": [20, 30],
+        "speed_kmh": [4.5, 6.0],
+        "incline_percent": [3, 8],
+        "intensity": "able to talk but not sing"
+      },
+      {
+        "exercise": "AssaultBike",
+        "duration_minutes": [10, 15],
+        "intensity": "easy to moderate"
+      }
+    ]
+  },
+  "first_4_weeks": {
+    "weeks_1_2": "use lighter weights, learn movements, and stop before form breaks",
+    "weeks_3_4": "increase effort slightly while avoiding failure"
+  }
+}

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Training Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <p id="todayLabel" class="eyebrow">Today</p>
+          <h1 id="programName">Training Tracker</h1>
+          <p id="traineeSummary" class="muted">Loading plan...</p>
+        </div>
+        <div class="header-actions">
+          <button id="exportBtn" class="secondary-button" type="button">Export</button>
+          <label class="secondary-button file-control">
+            Import
+            <input id="importInput" type="file" accept="application/json">
+          </label>
+        </div>
+      </header>
+
+      <main>
+        <section id="loadError" class="notice notice-error" hidden></section>
+
+        <section class="overview">
+          <div class="summary-strip" aria-label="Program summary">
+            <div>
+              <span class="metric-label">Logged</span>
+              <strong id="sessionCount">0 sessions</strong>
+            </div>
+            <div>
+              <span class="metric-label">Schedule</span>
+              <strong id="scheduleSummary">3 days/week</strong>
+            </div>
+            <div>
+              <span class="metric-label">Protein</span>
+              <strong id="proteinSummary">120-150 g/day</strong>
+            </div>
+          </div>
+
+          <div class="workout-switch" role="tablist" aria-label="Choose workout">
+            <button id="workoutAButton" class="switch-button active" type="button" data-workout="A" role="tab" aria-selected="true">Workout A</button>
+            <button id="workoutBButton" class="switch-button" type="button" data-workout="B" role="tab" aria-selected="false">Workout B</button>
+          </div>
+
+          <div class="session-bar">
+            <div>
+              <span class="metric-label">Current</span>
+              <strong id="sessionStatus">No active session</strong>
+            </div>
+            <div class="session-actions">
+              <button id="startSessionBtn" class="primary-button" type="button">Start Workout A</button>
+              <button id="finishSessionBtn" class="secondary-button" type="button" disabled>Finish</button>
+              <button id="clearHistoryBtn" class="danger-button" type="button">Clear</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="activeBanner" class="notice" hidden></section>
+
+        <section class="progress-panel tool-panel" aria-labelledby="progressHeading">
+          <div class="section-heading compact">
+            <div>
+              <h2 id="progressHeading">Body Progress</h2>
+              <p class="detail-line">Log bodyweight regularly; take measurements every 2–4 weeks.</p>
+            </div>
+          </div>
+          <div id="bodyMetricsSummary" class="metrics-summary"></div>
+          <form id="bodyMetricsForm" class="metrics-form">
+            <div class="metrics-form-grid">
+              <div class="field">
+                <label for="bodyMetricsDate">Date</label>
+                <input id="bodyMetricsDate" name="date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="bodyweightInput">Bodyweight (kg)</label>
+                <input id="bodyweightInput" name="bodyweight" type="number" inputmode="decimal" min="0" step="0.1" placeholder="75.0">
+              </div>
+              <div class="field">
+                <label for="waistInput">Waist (cm)</label>
+                <input id="waistInput" name="waist" type="number" inputmode="decimal" min="0" step="0.1" placeholder="84">
+              </div>
+              <div class="field">
+                <label for="chestInput">Chest (cm)</label>
+                <input id="chestInput" name="chest" type="number" inputmode="decimal" min="0" step="0.1" placeholder="98">
+              </div>
+              <div class="field">
+                <label for="armInput">Upper arm (cm)</label>
+                <input id="armInput" name="arm" type="number" inputmode="decimal" min="0" step="0.1" placeholder="33">
+              </div>
+              <div class="field">
+                <label for="thighInput">Thigh (cm)</label>
+                <input id="thighInput" name="thigh" type="number" inputmode="decimal" min="0" step="0.1" placeholder="56">
+              </div>
+              <div class="field">
+                <label for="hipsInput">Hips (cm)</label>
+                <input id="hipsInput" name="hips" type="number" inputmode="decimal" min="0" step="0.1" placeholder="96">
+              </div>
+              <div class="field metrics-notes-field">
+                <label for="bodyMetricsNotes">Notes</label>
+                <input id="bodyMetricsNotes" name="notes" type="text" placeholder="Morning, fasted, etc.">
+              </div>
+            </div>
+            <div class="metrics-form-actions">
+              <p class="detail-line">Leave fields blank when you are not measuring them.</p>
+              <button class="primary-button" type="submit">Save check-in</button>
+            </div>
+          </form>
+          <div id="bodyMetricsList" class="body-metrics-list"></div>
+        </section>
+
+        <div class="content-grid">
+          <section class="workout-view" aria-labelledby="workoutName">
+            <div class="section-heading">
+              <div>
+                <p id="workoutMeta" class="eyebrow">Workout</p>
+                <h2 id="workoutName">Workout</h2>
+              </div>
+              <span id="workoutTarget" class="target-pill">45-60 min</span>
+            </div>
+
+            <section class="training-section" aria-labelledby="warmupHeading">
+              <div class="section-heading compact">
+                <h2 id="warmupHeading">Warmup</h2>
+              </div>
+              <div id="warmupList" class="warmup-list"></div>
+            </section>
+
+            <section class="training-section" aria-labelledby="mainHeading">
+              <div class="section-heading compact">
+                <h2 id="mainHeading">Main Work</h2>
+              </div>
+              <div id="exerciseList" class="exercise-list"></div>
+            </section>
+          </section>
+
+          <aside class="side-panel" aria-label="Workout tools">
+            <section class="tool-panel">
+              <div class="section-heading compact">
+                <h2>Session Notes</h2>
+              </div>
+              <textarea id="sessionNotes" rows="6" placeholder="Notes for this session" disabled></textarea>
+            </section>
+
+            <section class="tool-panel">
+              <div class="section-heading compact">
+                <h2>Recent Sessions</h2>
+              </div>
+              <div id="historyList" class="history-list"></div>
+            </section>
+
+            <section class="tool-panel">
+              <div class="section-heading compact">
+                <h2>Optional Cardio</h2>
+              </div>
+              <div id="cardioList" class="cardio-list"></div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <section id="restDock" class="rest-dock" hidden aria-live="polite" aria-label="Rest timer">
+      <div class="rest-main">
+        <div class="rest-copy">
+          <span id="restStatus" class="rest-status">Resting</span>
+          <strong id="restExercise">Rest</strong>
+          <span id="restTarget" class="rest-target">Target</span>
+        </div>
+        <div id="restTime" class="rest-time">0:00</div>
+      </div>
+      <div class="rest-actions">
+        <button id="restSkipBtn" class="secondary-button" type="button">Skip</button>
+        <button id="restAddBtn" class="secondary-button" type="button">+30s</button>
+        <button id="restRestartBtn" class="secondary-button" type="button">Restart</button>
+      </div>
+    </section>
+  </body>
+</html>
